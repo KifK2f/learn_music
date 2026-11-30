@@ -66,7 +66,8 @@ class MusicDatas {
     Genre genre = Genre.rock;
     MediaType type = MediaType.internet;
     String album = "Live Chicago";
-    String thumb = "https://ia902303.us.archive.org/27/items/tsp1993-07-26.fm.flacf/sp1993-07-26.fm.jpg?cnt=0";
+    // String thumb = "https://ia902303.us.archive.org/27/items/tsp1993-07-26.fm.flacf/sp1993-07-26.fm.jpg?cnt=0";
+    String thumb = "https://archive.org/services/img/tsp1993-07-26.fm.flacf";
     Artist artist = smashing;
     return [
       Song(id: 23, title: "Rocket", album: album, path: "https://archive.org/download/tsp1993-07-26.fm.flacf/01%20-%20Rocket.mp3", mediaType: type, thumb: thumb, genre: genre, artist: artist),
