@@ -30,7 +30,10 @@ class PlaylistController extends StatelessWidget{
                   title: Text(playlist[index].title), //La chanson actuelle
                   trailing: Icon(Icons.arrow_right),
                   onTap: (){
-                    final route = MaterialPageRoute(builder: ((context) => MyPlayerController()));
+                    final route = MaterialPageRoute(builder: ((context) => MyPlayerController(
+                      songToPlay: playlist[index],
+                      playlist: playlist,
+                    )));
                     Navigator.push(context, route);
                   },
                 );
