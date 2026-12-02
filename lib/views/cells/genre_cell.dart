@@ -2,7 +2,10 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:learn_music/controller/playlist_controller.dart';
 import 'package:learn_music/model/enums/genre.dart';
+import 'package:learn_music/model/enums/playlist.dart';
+import 'package:learn_music/model/services/music_handler.dart';
 
 class GenreCell extends StatelessWidget {
   final Genre genre;
@@ -13,7 +16,13 @@ class GenreCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: (){
-        
+        final list = MusicHandler().allMusicFromGenre(genre);
+        final route = MaterialPageRoute(builder: (context) {
+          return PlaylistController(
+              title: genre.name, playlist: list, type: Playlist.genre
+          );
+        });
+        Navigator.push(context, route);
       },
       child: Container(
         width: MediaQuery.of(context).size.width * 0.45,

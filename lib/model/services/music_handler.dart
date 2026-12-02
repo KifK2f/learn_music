@@ -4,6 +4,8 @@ import 'package:learn_music/model/raw_model/album.dart';
 import 'package:learn_music/model/raw_model/artist.dart';
 import 'package:learn_music/model/services/music_datas.dart';
 
+import '../raw_model/song.dart';
+
 class MusicHandler {
   final datas = MusicDatas();
 
@@ -40,4 +42,25 @@ class MusicHandler {
     }
     return genres;
   }
+
+
+  List<Song> allMusicFromArtist(Artist artist){
+    List<Song> playlist = [];
+    final all = datas.allDatas();
+    for (var song in all){
+      if (song.artist.name == artist.name) playlist.add(song);
+    }
+    return playlist;
+  }
+
+  List<Song> allMusicFromGenre(Genre genre){
+    List<Song> playlist = [];
+    final all = datas.allDatas();
+    for (var song in all){
+      if (song.genre == genre) playlist.add(song);
+    }
+    return playlist;
+  }
+
+
 }

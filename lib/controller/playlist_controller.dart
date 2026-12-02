@@ -16,6 +16,7 @@ class PlaylistController extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    // print("Playlist : Items = ${playlist.length}");
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -57,7 +58,14 @@ class PlaylistController extends StatelessWidget{
 
   Widget topView(Size size){
     switch (type){
-      case Playlist.artist: return Container();
+      case Playlist.artist: return Column(
+        children: [
+          Text(playlist.first.artist.name, style: GoogleFonts.signika(fontSize: 35),),
+          ClipOval(
+            child: Image.network(playlist.first.artist.urlImage, height: 125,),
+          )
+        ],
+      );
       case Playlist.album: 
         return Container(
           child:  Column(
@@ -68,7 +76,9 @@ class PlaylistController extends StatelessWidget{
             ],
           ),
         );
-      case Playlist.genre: return Container();
+      case Playlist.genre: return Center(
+        child: Text(playlist.first.genre.name,  style: GoogleFonts.signika(fontSize: 35, color: Colors.red),),
+      );
       default: return Container();
     }
   }
