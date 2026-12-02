@@ -100,7 +100,8 @@ class MyPlayerControllerState extends State<MyPlayerController>{
   }
 
   onPositionChanged(double newPosition){
-
+    final newDuration = Duration(seconds: newPosition.toInt());
+    audioPlayer.seek(newDuration);
   }
 
   Future<String> pathForInApp() async {
@@ -139,9 +140,23 @@ class MyPlayerControllerState extends State<MyPlayerController>{
     });
   }
 
+  onDurationChange(Duration duration){
+    setState(() {
+      maxDuration = duration;
+    });
+  }
+
+  onAudioPositionChanged(Duration newPosition){
+    setState(() {
+      position = newPosition;
+    });
+  }
+
   setupPlayer() async {
     audioPlayer = AudioPlayer();
     audioPlayer.onPlayerStateChanged.listen(onStateChange);
+    audioPlayer.onDurationChanged.listen(onDurationChange);
+    audioPlayer.onPositionChanged.listen(onAudioPositionChanged);
     final Source source = (song.mediaType == MediaType.internet)
         ? UrlSource(song.path)
         : AssetSource(song.path);

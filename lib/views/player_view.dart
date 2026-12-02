@@ -103,9 +103,12 @@ class PlayerView extends StatelessWidget{
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(0.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
-                          Text(position.inSeconds.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
-                          Text(maxDuration.inSeconds.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          // Text(0.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          Text(readableDuration(Duration(seconds: 0)), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          Text(readableDuration(position), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          Text(readableDuration(maxDuration), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          // Text(position.inSeconds.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
+                          // Text(maxDuration.inSeconds.toString(), style: GoogleFonts.signika(fontSize: 18, color: Colors.red),),
                         ],
                       ),
                       Slider(
@@ -135,6 +138,15 @@ class PlayerView extends StatelessWidget{
         ],
       )),
     );
+  }
+
+  String readableDuration(Duration duration){
+    int minutes = duration.inMinutes.remainder(60);
+    int seconds = duration.inSeconds.remainder(60);
+    //Pour afficher 09 secondes au lieu de 9 secocodes c'est à dire un zéro avant la minutes (exple 9)
+    String minutesStr = (minutes < 10) ? "0$minutes" : minutes.toString();
+    String secondsStr = (seconds < 10) ? "0$seconds" : seconds.toString();
+    return minutesStr + ":" +secondsStr;
   }
 
 }
