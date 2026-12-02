@@ -9,14 +9,19 @@ class PlayerView extends StatelessWidget{
   final Song song;
   final EdgeInsets padding = const EdgeInsets.all(8);
   final Container spacer = Container(width: 16,);
-  final Color bg = Color.fromRGBO(Random().nextInt(256), Random().nextInt(256), Random().nextInt(256), 1);
+  // final Color bg = Color.fromRGBO(Random().nextInt(256), Random().nextInt(256), Random().nextInt(256), 1);
+  final Duration maxDuration;
+  final Duration position;
+  final bool shuffle;
+  final bool repeat;
+  final IconData playPauseIcon;
+  final Color backgroundColor;
+
   final Function() onRepeatPressed;
   final Function() onShufflePressed;
   final Function() onPlayPausePressed;
   final Function() onRewindPressed;
   final Function() onForwardPressed;
-  final Duration maxDuration;
-  final Duration position;
   final Function(double) onPositionChanged;
 
   PlayerView({
@@ -29,13 +34,18 @@ class PlayerView extends StatelessWidget{
     required this.maxDuration,
     required this.position,
     required this.onPositionChanged,
+    required this.repeat,
+    required this.shuffle,
+    required this.playPauseIcon,
+    required this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
-      backgroundColor: bg,
+      // backgroundColor: bg,
+      backgroundColor: backgroundColor,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
@@ -64,7 +74,8 @@ class PlayerView extends StatelessWidget{
 
           Card(
             child: Container(
-              color: bg.withValues(alpha: 0.75),
+              // color: bg.withValues(alpha: 0.75),
+              color: backgroundColor.withValues(alpha: 0.75),
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Column(
                 children: [
@@ -72,18 +83,18 @@ class PlayerView extends StatelessWidget{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     mainAxisSize: MainAxisSize.max,
                     children: [
-                      IconButton(onPressed: onRepeatPressed, icon: const Icon(Icons.repeat)),
+                      IconButton(onPressed: onRepeatPressed, icon: Icon((repeat) ?Icons.repeat_on_rounded :Icons.repeat)),
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Padding(padding: padding, child: IconButton(onPressed: onRewindPressed, icon: const Icon(Icons.fast_rewind)),),
-                          Padding(padding: padding, child: IconButton(onPressed: onRewindPressed, icon: const Icon(Icons.play_circle)),),
-                          Padding(padding: padding, child: IconButton(onPressed: onRewindPressed, icon: const Icon(Icons.fast_forward)),),
+                          Padding(padding: padding, child: IconButton(onPressed: onPlayPausePressed, icon: Icon(playPauseIcon)),),
+                          Padding(padding: padding, child: IconButton(onPressed: onForwardPressed, icon: const Icon(Icons.fast_forward)),),
                         ],
                         
                       ),
-                      IconButton(onPressed: onShufflePressed, icon: const Icon(Icons.shuffle)),
+                      IconButton(onPressed: onShufflePressed, icon: Icon((shuffle) ?Icons.shuffle_on_rounded :Icons.shuffle)),
                     ],
                   ),
                   Column(
