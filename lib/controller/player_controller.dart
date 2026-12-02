@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:learn_music/model/enums/media_type.dart';
@@ -52,7 +54,8 @@ class MyPlayerControllerState extends State<MyPlayerController>{
     onPlayPausePressed: onPlayPausePressed,
     onPositionChanged: onPositionChanged,
     maxDuration: maxDuration,
-    position: position,
+    // position: position,
+    position: position > maxDuration ? maxDuration : position,
     repeat: repeat,
     shuffle: playShuffle,
     playPauseIcon: iconData,
@@ -60,11 +63,25 @@ class MyPlayerControllerState extends State<MyPlayerController>{
   );
 
   onForwardPressed(){
-
+    final newSong = (playShuffle) ? randomSong() : nextSong();
+    song = newSong;
+    clearPlayer();
+    setState(() {
+      position = const Duration(seconds: 0);
+      maxDuration = const Duration(seconds: 0);
+    });
+    setupPlayer();
   }
 
   onRewindPressed(){
-
+    final newSong = (playShuffle) ? randomSong() : previousSong();
+    song = newSong;
+    clearPlayer();
+    setState(() {
+      position = const Duration(seconds: 0);
+      maxDuration = const Duration(seconds: 0);
+    });
+    setupPlayer();
   }
 
   onRepeatPressed(){
@@ -78,7 +95,7 @@ class MyPlayerControllerState extends State<MyPlayerController>{
     final state = audioPlayer.state;
     switch (state) {
       case PlayerState.completed : //Quand la musique est fini d'etre jouer et aller à la suivante
-        onForwardPressed();
+        (repeat) ? audioPlayer.seek(const Duration(seconds: 0)) : onForwardPressed(); //Si on se retrouve en repeat quand la chanson sera finie on reviendra au début
         break;
       case PlayerState.disposed:
       case PlayerState.stopped :
@@ -168,6 +185,26 @@ class MyPlayerControllerState extends State<MyPlayerController>{
     audioPlayer.dispose();
     if (audioCache != null) audioCache?.clearAll();
     audioCache = null;
+  }
+
+  Song previousSong(){
+    final index = widget.playlist.indexWhere((song) => song.title == this.song.title);
+    final int newIndex = (index ==0)
+        ? widget.playlist.length - 1 : index - 1;
+    return widget.playlist[newIndex];
+  }
+
+  Song nextSong(){
+    final index = widget.playlist.indexWhere((song) => song.title == this.song.title);
+    final int newIndex = (index < widget.playlist.length - 1) //-1  car on veux cvérifier si c'est la dernière cahnason et car l'index commence à 0
+        ? index + 1 : 0;
+    return widget.playlist[newIndex];
+  }
+
+  Song randomSong(){
+    final int index = Random().nextInt(widget.playlist.length);
+    final newSong = widget.playlist[index];
+    return newSong;
   }
 
 }
