@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learn_music/model/services/music_handler.dart';
+import 'package:learn_music/model/services/shared_handler.dart';
 import 'package:learn_music/views/cells/classic_tile.dart';
 
 import '../model/raw_model/song.dart';
@@ -21,6 +22,7 @@ class SearchControllerState extends State<MySearchController>{
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
+    getSharedPref();
   }
 
   @override
@@ -66,8 +68,18 @@ class SearchControllerState extends State<MySearchController>{
   }
 
   Widget emptyWidget(){
-    return Container(color: Colors.blueGrey,);
-  }
+    return ListView.separated(
+        itemBuilder: (context, index){
+          final String value = lastSearchedSongs[index];
+          return ListTile(
+            title: Text(value),
+            onTap: (() => onTap(value)),
+            onLongPress: (() => remove(value)),
+          );
+        },
+        separatorBuilder: ((context, index) => const Divider()),
+        itemCount: lastSearchedSongs.length
+    );  }
 
   Widget onSearchWidget(){
     return ListView.separated(
@@ -77,8 +89,12 @@ class SearchControllerState extends State<MySearchController>{
     );
   }
 
-  onPressed(){
+  closeKeyboard() =>     FocusScope.of(context).requestFocus(FocusNode()); //Fermer le clavier
 
+
+  onPressed(){
+    closeKeyboard();
+    if (textEditingController.text != "") save(textEditingController.text);
   }
 
   search(String string){
@@ -88,8 +104,25 @@ class SearchControllerState extends State<MySearchController>{
     });
   }
 
-  save(String string){
+  save(String value){
+    SharedHandler().addItemToList(value).then((succcess) => getSharedPref());
+  }
 
+  getSharedPref(){
+    SharedHandler().getList().then((newList) => {
+        setState(() {
+          lastSearchedSongs = newList;
+        })
+    });
+  }
+
+  remove(String value){
+    SharedHandler().removeItemToList(value).then((success) =>  getSharedPref());
+  }
+
+  onTap(String value){
+    textEditingController.text = value;
+    search(value);
   }
 
 }

@@ -1,17 +1,29 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 class SharedHandler {
 
   final String key = "SearchKey";
 
-  removeItemToList(){
-
+  Future<bool> removeItemToList(String value) async{
+    final instance = await SharedPreferences.getInstance();
+    final list = await getList();
+    list.remove(value);
+    await instance.setStringList(key, list);
+    return true;
   }
 
-  addItemToList(){
-
+  Future<bool> addItemToList(String value) async{
+    final instance = await SharedPreferences.getInstance();
+    final list = await getList();
+    list.add(value);
+    await instance.setStringList(key, list);
+    return true;
   }
 
-  getList() {
-
+  Future<List<String>> getList() async {
+    final instance = await SharedPreferences.getInstance();
+    final List<String> results = instance.getStringList(key) ?? []; //Je veux sauvegarder une lise d recherche
+    return results;
   }
 
 }
